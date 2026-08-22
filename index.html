@@ -1,0 +1,1185 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mercadinho do Dinho — Matemática 2º ano</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --verde:#2e9e5b; --verde-esc:#1e7a42; --verde-clara:#d7f2e1;
+  --ouro:#e8b423; --ouro-esc:#b8890f; --ouro-clara:#fff3cf;
+  --azul:#2f7bd6; --azul-esc:#215aa0; --azul-clara:#dcebfb;
+  --papel:#fffdf5; --tinta:#2b2b2b; --cinza:#7b7b7b;
+  --certo:#2e9e5b; --certo-bg:#d7f2e1;
+  --errado:#c0392b; --errado-bg:#ffe0dc;
+  --raio:22px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family:'Nunito',sans-serif; color:var(--tinta); font-size:18px; line-height:1.5;
+  background:var(--ouro-clara);
+  background-image:radial-gradient(circle at 12% 8%, #fff0c0 0 22%, transparent 22%),
+                   radial-gradient(circle at 88% 22%, #dcebfb 0 18%, transparent 18%);
+  background-attachment:fixed;
+}
+.app{max-width:560px;margin:0 auto;padding:14px 14px 90px}
+h1,h2,h3,.tit{font-family:'Baloo 2',cursive;line-height:1.15;margin:0}
+h1{font-size:2.1rem}
+h2{font-size:1.55rem}
+h3{font-size:1.2rem}
+.card{background:var(--papel);border-radius:var(--raio);padding:18px;box-shadow:0 4px 0 rgba(0,0,0,.09);margin-bottom:16px}
+.btn{
+  font-family:'Baloo 2',cursive;font-size:1.15rem;border:none;border-radius:18px;
+  padding:14px 20px;background:var(--verde);color:#fff;cursor:pointer;
+  box-shadow:0 5px 0 var(--verde-esc); transition:transform .08s ease, box-shadow .08s ease;
+  width:100%; margin-top:10px;
+}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--verde-esc)}
+.btn.azul{background:var(--azul);box-shadow:0 5px 0 var(--azul-esc)}
+.btn.amarelo{background:var(--ouro);color:#5a4300;box-shadow:0 5px 0 var(--ouro-esc)}
+.btn.fantasma{background:#fff;color:var(--verde-esc);box-shadow:0 0 0 3px var(--verde-clara) inset,0 5px 0 #dfe6e0}
+.btn:disabled{background:#cfcfcf;box-shadow:0 5px 0 #a9a9a9;color:#fff;cursor:not-allowed}
+.btn:focus-visible,.op:focus-visible,.chip:focus-visible{outline:4px solid var(--azul);outline-offset:3px}
+.linha{display:flex;gap:10px}
+.linha .btn{margin-top:10px}
+.small{font-size:.92rem;color:var(--cinza)}
+.center{text-align:center}
+
+/* ---------- topo / cofrinho ---------- */
+.topo{
+  position:sticky;top:0;z-index:20;background:var(--verde);color:#fff;
+  border-radius:0 0 var(--raio) var(--raio);padding:10px 12px;margin:-14px -14px 14px;
+  box-shadow:0 4px 0 rgba(0,0,0,.12)
+}
+.topo .tit{font-size:1.05rem}
+.album{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap;justify-content:center}
+.fig{
+  width:44px;height:44px;border-radius:12px;background:rgba(255,255,255,.18);
+  display:flex;align-items:center;justify-content:center;font-size:1.35rem;
+  border:2px dashed rgba(255,255,255,.5)
+}
+.fig.on{background:var(--ouro);border:2px solid #fff;box-shadow:0 0 0 3px rgba(255,255,255,.35)}
+
+/* ---------- capa ---------- */
+.capa{text-align:center;background:linear-gradient(180deg,#eafaf0,#fffdf5)}
+.dinho{font-size:4.4rem;line-height:1;margin:6px 0}
+.balao{
+  position:relative;background:#fff;border:3px solid var(--verde);border-radius:20px;
+  padding:14px;margin:14px 0;text-align:left
+}
+.balao:after{
+  content:"";position:absolute;top:-14px;left:34px;border:12px solid transparent;
+  border-bottom-color:var(--verde)
+}
+
+/* ---------- trilha ---------- */
+.parada{
+  display:flex;gap:12px;align-items:center;width:100%;text-align:left;cursor:pointer;
+  background:var(--papel);border:none;border-radius:var(--raio);padding:14px;
+  box-shadow:0 4px 0 rgba(0,0,0,.09);margin-bottom:12px;font-family:'Nunito',sans-serif;font-size:1rem
+}
+.parada .num{
+  flex:0 0 52px;height:52px;border-radius:16px;background:var(--ouro-clara);
+  display:flex;align-items:center;justify-content:center;font-size:1.7rem
+}
+.parada.feita{background:var(--verde-clara)}
+.parada .st{margin-left:auto;font-size:1.4rem}
+.parada b{font-family:'Baloo 2',cursive;font-size:1.15rem;display:block}
+
+/* ---------- pílulas ---------- */
+.pilula{background:var(--azul-clara);border-radius:var(--raio);padding:26px 18px;text-align:center;min-height:210px;display:flex;flex-direction:column;justify-content:center}
+.pilula .emo{font-size:3.4rem;margin-bottom:8px}
+.pilula p{margin:0;font-size:1.15rem}
+.pontos{display:flex;gap:7px;justify-content:center;margin:14px 0 0}
+.ponto{width:11px;height:11px;border-radius:50%;background:#cdd8ea}
+.ponto.on{background:var(--azul)}
+
+/* ---------- jogo ---------- */
+.op{
+  display:block;width:100%;text-align:left;background:#fff;border:3px solid #e7e0d0;
+  border-radius:16px;padding:13px 14px;margin:9px 0;cursor:pointer;
+  font-family:'Nunito',sans-serif;font-size:1.02rem;font-weight:700
+}
+.op:hover{border-color:var(--ouro)}
+.op.certa{background:var(--certo-bg);border-color:var(--certo)}
+.op.errada{background:var(--errado-bg);border-color:var(--errado)}
+.op[disabled]{cursor:default}
+.fb{border-radius:16px;padding:12px 14px;margin-top:10px;font-size:.98rem}
+.fb.ok{background:var(--certo-bg);border-left:7px solid var(--certo)}
+.fb.no{background:var(--errado-bg);border-left:7px solid var(--errado)}
+.fb b{font-family:'Baloo 2',cursive;font-size:1.1rem;display:block;margin-bottom:3px}
+.dados{background:var(--ouro-clara);border:3px solid var(--ouro);border-radius:16px;padding:12px;margin:6px 0;font-weight:800;font-size:1.05rem;line-height:1.7}
+.barra{height:12px;border-radius:8px;background:#e7e0d0;overflow:hidden;margin:10px 0}
+.barra i{display:block;height:100%;background:var(--ouro);width:0;transition:width .3s}
+
+/* ---------- separar em grupos ---------- */
+.item{background:var(--azul-clara);border-radius:16px;padding:12px;margin:10px 0}
+.item .nome{font-family:'Baloo 2',cursive;font-size:1.2rem}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.chip{
+  border:3px solid #e7e0d0;background:#fff;border-radius:14px;padding:9px 12px;cursor:pointer;
+  font-family:'Nunito',sans-serif;font-weight:800;font-size:.95rem
+}
+.chip.certa{background:var(--certo-bg);border-color:var(--certo)}
+.chip.errada{background:var(--errado-bg);border-color:var(--errado)}
+
+/* ---------- cartaz ---------- */
+table{width:100%;border-collapse:collapse;margin:10px 0;font-size:.95rem}
+th,td{border:2px solid var(--verde-clara);padding:8px;text-align:left}
+th{background:var(--verde);color:#fff;font-family:'Baloo 2',cursive}
+tr:nth-child(even) td{background:#f3faf5}
+.caixa{background:var(--ouro-clara);border-left:7px solid var(--ouro);border-radius:14px;padding:12px;margin:12px 0}
+.caixa b{font-family:'Baloo 2',cursive}
+ul{padding-left:22px;margin:8px 0}
+li{margin:5px 0}
+
+/* ---------- código ---------- */
+.codigo{
+  font-family:'Baloo 2',cursive;font-size:2.1rem;letter-spacing:2px;text-align:center;
+  background:var(--ouro);color:#5a4300;border-radius:18px;padding:16px;margin:14px 0;
+  border:4px dashed var(--ouro-esc)
+}
+
+/* ---------- modal ---------- */
+.mask{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;align-items:center;justify-content:center;padding:18px;z-index:60}
+.mask.on{display:flex}
+.modal{background:var(--papel);border-radius:var(--raio);padding:20px;max-width:420px;width:100%;max-height:86vh;overflow:auto}
+textarea{width:100%;min-height:110px;border-radius:14px;border:3px solid #e7e0d0;padding:10px;font-family:monospace;font-size:.85rem}
+
+/* ---------- rodapé nav ---------- */
+.nav{
+  position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:3px solid var(--verde-clara);
+  display:flex;z-index:30
+}
+.nav button{
+  flex:1;border:none;background:none;padding:9px 2px 10px;cursor:pointer;font-family:'Nunito',sans-serif;
+  font-size:.72rem;font-weight:800;color:var(--cinza)
+}
+.nav button .i{display:block;font-size:1.35rem}
+.nav button.on{color:var(--verde)}
+
+/* ---------- confete ---------- */
+#confete{position:fixed;inset:0;pointer-events:none;z-index:70;display:none}
+.hide{display:none !important}
+@media (prefers-reduced-motion: reduce){
+  *{animation:none !important;transition:none !important}
+}
+</style>
+</head>
+<body>
+
+<div class="app">
+
+  <!-- ===== TOPO ===== -->
+  <div class="topo" id="topo">
+    <div class="tit">🐷 Mercadinho do Dinho — Meu Cofrinho</div>
+    <div class="album" id="album"></div>
+  </div>
+
+  <!-- ===== CAPA ===== -->
+  <section id="tela-capa">
+    <div class="card capa">
+      <div class="dinho">🐷</div>
+      <h1>Mercadinho do Dinho</h1>
+      <p class="small">Matemática • 2º ano • Colégio São José<br>Avaliação de 24/08</p>
+      <div class="balao">
+        <b>Oi, jovem aprendiz! Eu sou o Dinho, o porquinho-cofre.</b><br>
+        Bem-vindo ao meu mercadinho! Aqui a gente conta, soma, mexe com dinheiro e organiza tudo direitinho.
+        Em cada <b>corredor</b> eu explico uma coisinha e depois a gente joga.
+        Quando você acerta, ganha um <b>selo dourado</b> para o cofrinho lá em cima! 🪙<br>
+        Quando os 6 selos estiverem no cofrinho, abre o <b>Grande Desafio do Mercadinho</b>. Vamos às compras?
+      </div>
+      <button class="btn" onclick="ir('trilha')">🛒 Começar as compras!</button>
+      <button class="btn fantasma" onclick="ir('cartaz')">📜 Ver o cartaz de revisão</button>
+    </div>
+  </section>
+
+  <!-- ===== TRILHA ===== -->
+  <section id="tela-trilha" class="hide">
+    <div class="card">
+      <h2>🛒 Os 6 corredores do mercadinho</h2>
+      <p class="small">Clique num corredor para começar. Pode fazer na ordem que quiser, mas na ordem certinha é mais fácil.</p>
+      <div id="paradas"></div>
+    </div>
+    <div class="card center">
+      <h3 id="tit-final">🏆 Grande Desafio do Mercadinho</h3>
+      <p class="small" id="txt-final"></p>
+      <button class="btn azul" id="btn-final" onclick="abrirDesafio()">Entrar no Desafio Final</button>
+    </div>
+  </section>
+
+  <!-- ===== FASE ===== -->
+  <section id="tela-fase" class="hide">
+    <div class="card">
+      <h2 id="fase-tit"></h2>
+      <p class="small" id="fase-sub"></p>
+      <div id="fase-conteudo"></div>
+    </div>
+    <button class="btn fantasma" onclick="ir('trilha')">← Voltar para o mercadinho</button>
+  </section>
+
+  <!-- ===== CARTAZ ===== -->
+  <section id="tela-cartaz" class="hide">
+    <div class="card">
+      <h2>📜 Cartaz do Mercadinho</h2>
+      <p class="small">Tudo o que cai na prova, num lugar só. Leia com um adulto na véspera.</p>
+
+      <h3>📊 Interpretação de dados</h3>
+      <ul>
+        <li>Uma <b>tabela</b> ou um <b>gráfico</b> mostra quantidades de um jeito organizado.</li>
+        <li>No gráfico de barras, a <b>barra mais alta</b> é a maior quantidade; a <b>mais baixa</b>, a menor.</li>
+        <li>Para saber <b>quantos a mais</b> (ou a menos), faça uma <b>subtração</b>.</li>
+        <li>Para saber o <b>total</b> de tudo, faça uma <b>soma</b>.</li>
+      </ul>
+
+      <h3>🔢 Sequência numérica (100 a 500)</h3>
+      <ul>
+        <li><b>Sucessor</b> = o que vem <b>depois</b> (1 a mais). <b>Antecessor</b> = o que vem <b>antes</b> (1 a menos).</li>
+        <li>De <b>10 em 10</b>: 100, 110, 120, 130... De <b>100 em 100</b>: 100, 200, 300, 400, 500.</li>
+        <li>Para comparar, olhe primeiro a <b>centena</b>: 415 &gt; 407 &gt; 398.</li>
+      </ul>
+
+      <h3>🏷️ Escrita dos números (por extenso)</h3>
+      <table>
+        <tr><th>Número</th><th>Por extenso</th></tr>
+        <tr><td>100</td><td>cem</td></tr>
+        <tr><td>101</td><td>cento e um</td></tr>
+        <tr><td>156</td><td>cento e cinquenta e seis</td></tr>
+        <tr><td>200 · 300</td><td>duzentos · trezentos</td></tr>
+        <tr><td>400 · 500</td><td>quatrocentos · quinhentos</td></tr>
+        <tr><td>234</td><td>duzentos e trinta e quatro</td></tr>
+      </table>
+
+      <h3>📦 Decomposição (centena + dezena + unidade)</h3>
+      <table>
+        <tr><th>Número</th><th>Vira</th></tr>
+        <tr><td>356</td><td>300 + 50 + 6</td></tr>
+        <tr><td>478</td><td>400 + 70 + 8</td></tr>
+        <tr><td>469</td><td>400 + 60 + 9</td></tr>
+        <tr><td>492</td><td>400 + 90 + 2</td></tr>
+      </table>
+      <div class="caixa"><b>Lembre:</b> o lugar do algarismo diz o valor dele. No 469, o 4 vale <b>400</b>, não vale 4.</div>
+
+      <h3>➕ Adição com reagrupamento (o "vai um")</h3>
+      <ul>
+        <li>Some começando pela <b>unidade</b>. Se passar de 9, <b>"vai 1"</b> para a casa do lado.</li>
+        <li>128 + 115 = <b>243</b> &nbsp;•&nbsp; 37 + 18 = <b>55</b></li>
+        <li>19 + 14 = <b>33</b> &nbsp;•&nbsp; 26 + 25 = <b>51</b></li>
+      </ul>
+
+      <h3>💰 Dinheiro (o real)</h3>
+      <ul>
+        <li><b>Cédulas:</b> 2, 5, 10, 20, 50, 100 e 200 reais.</li>
+        <li><b>Moedas:</b> 5, 10, 25 e 50 centavos e 1 real.</li>
+        <li>Cédulas de <b>2 reais</b>: para 10 reais preciso de <b>5</b>; para 20 reais preciso de <b>10</b>.</li>
+      </ul>
+      <table>
+        <tr><th>Para formar 200 reais</th><th>Preciso de</th></tr>
+        <tr><td>cédulas de 200</td><td>1</td></tr>
+        <tr><td>cédulas de 100</td><td>2</td></tr>
+        <tr><td>cédulas de 50</td><td>4</td></tr>
+        <tr><td>cédulas de 20</td><td>10</td></tr>
+        <tr><td>cédulas de 10</td><td>20</td></tr>
+      </table>
+
+      <h3>🧾 Compras, total e troco</h3>
+      <ul>
+        <li><b>Total</b> da compra = <b>somar</b> os preços. Ex.: 200 + 30 = <b>230</b>; 80 + 12 = <b>92</b>.</li>
+        <li><b>Troco</b> = o dinheiro que dei <b>menos</b> o preço (subtração). Ex.: 50 − 30 = <b>20</b>.</li>
+        <li>Situações-problema: leia com calma, veja se é <b>juntar (+)</b> ou <b>tirar (−)</b>, e faça a conta.</li>
+      </ul>
+
+      <div class="caixa"><b>Dica do Dinho 🐷:</b> quando o problema fala em <i>gastar tudo, comprar as duas coisas, ao todo</i> → é <b>soma</b>. Quando fala em <i>troco, sobrou, quanto volta</i> → é <b>subtração</b>.</div>
+
+      <button class="btn fantasma" onclick="ir('trilha')">← Voltar para o mercadinho</button>
+    </div>
+  </section>
+
+  <!-- ===== DESAFIO ===== -->
+  <section id="tela-desafio" class="hide">
+    <div class="card">
+      <h2>🏆 Grande Desafio do Mercadinho</h2>
+      <p class="small">10 perguntas misturando tudo. No fim aparece o seu código para mostrar a um adulto.</p>
+      <div class="barra"><i id="barra-final"></i></div>
+      <div id="desafio-conteudo"></div>
+    </div>
+    <button class="btn fantasma" onclick="ir('trilha')">← Voltar para o mercadinho</button>
+  </section>
+
+  <!-- ===== PAIS ===== -->
+  <section id="tela-pais" class="hide">
+    <div class="card">
+      <h2>👨‍👩‍👧 Área dos pais</h2>
+
+      <div class="caixa">
+        <b>Salvamento automático</b><br>
+        O progresso fica guardado <b>neste aparelho</b> (não precisa de conta nem de internet).
+        <div class="small" id="salvo-em" style="margin-top:6px"></div>
+      </div>
+
+      <h3>💾 Backup</h3>
+      <div class="linha">
+        <button class="btn amarelo" onclick="exportar()">📥 Exportar</button>
+        <button class="btn amarelo" onclick="abrirImportar()">📤 Importar</button>
+      </div>
+      <button class="btn fantasma" onclick="confirmarZerar()">🗑️ Zerar tudo</button>
+
+      <h3 style="margin-top:18px">🔑 O código SIM-XX-YY</h3>
+      <p><b>XX</b> = quantos acertos no Desafio Final, de <b>00</b> a <b>10</b>.<br>
+      <b>YY</b> = duas letras sorteadas na primeira vez e <b>fixas neste aparelho</b>.
+      Se essas duas letras mudarem, é sinal de que o material foi zerado.</p>
+      <p>As letras deste aparelho são: <b id="yy-mostra"></b></p>
+
+      <h3>📅 Plano de estudo sugerido</h3>
+      <ul>
+        <li><b>Dia 1 (tarde):</b> corredores 1, 2 e 3.</li>
+        <li><b>Dia 1 (noite):</b> corredores 4, 5 e 6.</li>
+        <li><b>Dia 2:</b> ler o <b>Cartaz do Mercadinho</b> junto com um adulto.</li>
+        <li><b>Véspera da prova:</b> só o cartaz + o <b>Desafio Final</b>.</li>
+      </ul>
+
+      <h3>✅ Gabarito do Desafio Final</h3>
+      <p class="small">Cada questão já mostra a explicação para a criança na hora. Aqui está a lista completa para conferência:</p>
+      <div id="gabarito"></div>
+
+      <button class="btn fantasma" onclick="ir('trilha')">← Voltar para o mercadinho</button>
+    </div>
+  </section>
+
+</div>
+
+<!-- ===== NAV ===== -->
+<nav class="nav">
+  <button id="nv-capa"    onclick="ir('capa')"><span class="i">🏠</span>Início</button>
+  <button id="nv-trilha"  onclick="ir('trilha')"><span class="i">🛒</span>Corredores</button>
+  <button id="nv-cartaz"  onclick="ir('cartaz')"><span class="i">📜</span>Cartaz</button>
+  <button id="nv-desafio" onclick="abrirDesafio()"><span class="i">🏆</span>Final</button>
+  <button id="nv-pais"    onclick="ir('pais')"><span class="i">👨‍👩‍👧</span>Pais</button>
+</nav>
+
+<!-- ===== MODAL ===== -->
+<div class="mask" id="mask">
+  <div class="modal">
+    <h2 id="m-tit"></h2>
+    <div id="m-corpo"></div>
+    <div id="m-acoes"></div>
+  </div>
+</div>
+
+<canvas id="confete"></canvas>
+
+<script>
+/* =======================================================================
+   1. GUARDAR O PROGRESSO (com plano B se o aparelho bloquear)
+   ======================================================================= */
+var memoria = {};
+var Store = {
+  get: function(k){
+    try { var v = window.localStorage.getItem(k); return v === null ? memoria[k] : v; }
+    catch(e){ return memoria[k]; }
+  },
+  set: function(k,v){
+    memoria[k] = v;
+    try { window.localStorage.setItem(k,v); } catch(e){}
+  },
+  del: function(k){
+    delete memoria[k];
+    try { window.localStorage.removeItem(k); } catch(e){}
+  }
+};
+var CHAVE = 'mercadinho_dinho_matematica2';
+
+var estado = {
+  fases: {},
+  desafio: null,
+  yy: null,
+  salvoEm: null
+};
+
+function carregar(){
+  var bruto = Store.get(CHAVE);
+  if(bruto){
+    try{
+      var o = JSON.parse(bruto);
+      if(o && typeof o === 'object'){
+        estado.fases   = o.fases   || {};
+        estado.desafio = o.desafio || null;
+        estado.yy      = o.yy      || null;
+        estado.salvoEm = o.salvoEm || null;
+      }
+    }catch(e){}
+  }
+  if(!estado.yy) estado.yy = sortearLetras();
+}
+function salvar(){
+  estado.salvoEm = new Date().toISOString();
+  Store.set(CHAVE, JSON.stringify(estado));
+  pintarSalvoEm();
+}
+function sortearLetras(){
+  var letras = 'ABCDEFGHJKLMNPQRSTUVWXYZ'; /* sem I e sem O */
+  var a = letras.charAt(Math.floor(Math.random()*letras.length));
+  var b = letras.charAt(Math.floor(Math.random()*letras.length));
+  return a + b;
+}
+function pintarSalvoEm(){
+  var el = document.getElementById('salvo-em');
+  if(!el) return;
+  if(!estado.salvoEm){ el.textContent = 'Ainda não há progresso salvo.'; return; }
+  var d = new Date(estado.salvoEm);
+  el.textContent = 'Último salvamento: ' + d.toLocaleDateString('pt-BR') + ' às ' +
+                   d.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
+}
+
+/* =======================================================================
+   2. EMBARALHAR COM SEMENTE FIXA
+   (a ordem é sempre a mesma quando reabre, mas a resposta certa
+    não cai sempre na mesma letra — e o gabarito segue o conteúdo, não a posição)
+   ======================================================================= */
+function embaralhar(lista, semente){
+  var a = lista.slice(), s = semente || 7;
+  function r(){ s = (s * 1103515245 + 12345) % 2147483648; return s / 2147483648; }
+  r(); r();
+  for(var i = a.length - 1; i > 0; i--){
+    var j = Math.floor(r() * (i + 1));
+    var t = a[i]; a[i] = a[j]; a[j] = t;
+  }
+  return a;
+}
+
+/* =======================================================================
+   3. O CONTEÚDO (Matemática 2º ano — avaliação 24/08)
+   Fontes: livro Ecos Matemática 2 (Módulo 6, pp. 190-191, 196-201, dinheiro)
+   e o caderno da turma (sequência, escrita, decomposição, adição, problemas).
+   ======================================================================= */
+var FASES = [
+{
+  id:1, emoji:'📊', figurinha:'📊', figNome:'Selo dos Dados',
+  titulo:'Corredor 1 — Vitrine de Dados', pag:'Interpretação de dados',
+  pilulas:[
+    {e:'📋', t:'No mercadinho a gente <b>organiza informações</b> em tabelas e gráficos para entender melhor as coisas.'},
+    {e:'📊', t:'Num <b>gráfico de barras</b>, a barra <b>mais alta</b> é a maior quantidade; a barra <b>mais baixa</b> é a menor.'},
+    {e:'🔢', t:'Para ler, olhe o <b>nome</b> embaixo da barra e o <b>número</b> que ela alcança.'},
+    {e:'➖', t:'Para saber <b>quantos a mais</b> (ou a menos), faça uma <b>subtração</b>. Ex.: 8 maçãs e 5 bananas → 8 − 5 = 3 a mais.'},
+    {e:'➕', t:'Para saber o <b>total</b> de tudo que foi vendido, faça uma <b>soma</b>.'}
+  ],
+  jogo:{
+    tipo:'escolha',
+    enunciado:'Olhe o quadro de frutas vendidas hoje e responda:',
+    dados:'🍎 Maçã = 8 &nbsp;|&nbsp; 🍌 Banana = 5 &nbsp;|&nbsp; 🍇 Uva = 6 &nbsp;|&nbsp; 🍐 Pera = 3',
+    perguntas:[
+      {s:101, q:'Qual fruta o Dinho vendeu MAIS?', ops:[
+        {t:'Maçã (8).', ok:true,  exp:'Isso! 8 é o maior número do quadro.'},
+        {t:'Uva (6).',  ok:false, exp:'A uva foram 6. O maior é a maçã, com 8.'},
+        {t:'Pera (3).',  ok:false, exp:'A pera foi a que menos vendeu. A que mais vendeu é a maçã, 8.'}
+      ]},
+      {s:102, q:'Qual fruta vendeu MENOS?', ops:[
+        {t:'Pera (3).',  ok:true,  exp:'Certinho! 3 é o menor número do quadro.'},
+        {t:'Banana (5).', ok:false, exp:'Banana foram 5. Menos ainda foi a pera, com 3.'},
+        {t:'Maçã (8).',  ok:false, exp:'A maçã foi a que MAIS vendeu. A que menos vendeu é a pera, 3.'}
+      ]},
+      {s:103, q:'Quantas UVAS foram vendidas?', ops:[
+        {t:'6.', ok:true,  exp:'Boa! No quadro, a uva marca 6.'},
+        {t:'5.', ok:false, exp:'5 é a banana. A uva é 6.'},
+        {t:'8.', ok:false, exp:'8 é a maçã. A uva é 6.'}
+      ]},
+      {s:104, q:'Quantas maçãs a MAIS que bananas? (8 − 5)', ops:[
+        {t:'3.',  ok:true,  exp:'Muito bem! 8 − 5 = 3.'},
+        {t:'2.',  ok:false, exp:'Quase. A conta é 8 − 5, que dá 3.'},
+        {t:'13.', ok:false, exp:'13 seria somar (8 + 5). "A mais" é subtração: 8 − 5 = 3.'}
+      ]},
+      {s:105, q:'Quantas frutas foram vendidas no TOTAL? (8 + 5 + 6 + 3)', ops:[
+        {t:'22.', ok:true,  exp:'Isso! 8 + 5 + 6 + 3 = 22.'},
+        {t:'21.', ok:false, exp:'Refaça: 8 + 5 = 13, + 6 = 19, + 3 = 22.'},
+        {t:'20.', ok:false, exp:'Refaça a soma: 8 + 5 + 6 + 3 = 22.'}
+      ]}
+    ]
+  }
+},
+{
+  id:2, emoji:'🔢', figurinha:'🔢', figNome:'Selo dos Números',
+  titulo:'Corredor 2 — Trilha dos Números', pag:'Sequência numérica: 100 a 500',
+  pilulas:[
+    {e:'🔢', t:'Os números têm <b>ordem</b>, como uma fila. Depois do 100 vem 101, 102, 103...'},
+    {e:'👉', t:'O que vem <b>depois</b> é o <b>sucessor</b> (1 a mais). O que vem <b>antes</b> é o <b>antecessor</b> (1 a menos).'},
+    {e:'🔟', t:'Contando de <b>10 em 10</b>: 100, 110, 120, 130... a gente pula de dezena em dezena.'},
+    {e:'💯', t:'Contando de <b>100 em 100</b>: 100, 200, 300, 400, 500 — de centena em centena.'},
+    {e:'⚖️', t:'Para saber quem é <b>maior</b>, olhe primeiro a <b>centena</b>: 342 é maior que 298 porque tem 3 centenas.'}
+  ],
+  jogo:{
+    tipo:'escolha',
+    enunciado:'Vamos organizar os números!',
+    perguntas:[
+      {s:111, q:'Qual número vem DEPOIS do 199?', ops:[
+        {t:'200.', ok:true,  exp:'Isso! O sucessor de 199 é 200.'},
+        {t:'198.', ok:false, exp:'198 vem ANTES do 199. Depois vem o 200.'},
+        {t:'209.', ok:false, exp:'Depois do 199 vem só 1 a mais: 200.'}
+      ]},
+      {s:112, q:'Complete de 10 em 10: 320, 330, 340, ___', ops:[
+        {t:'350.', ok:true,  exp:'Boa! Pulando de 10 em 10: 340 + 10 = 350.'},
+        {t:'341.', ok:false, exp:'De 10 em 10 a gente pula uma dezena inteira: 350.'},
+        {t:'400.', ok:false, exp:'Ainda não. Depois de 340, de 10 em 10, vem 350.'}
+      ]},
+      {s:113, q:'Qual é o ANTECESSOR de 500 (o que vem antes)?', ops:[
+        {t:'499.', ok:true,  exp:'Certinho! 1 a menos que 500 é 499.'},
+        {t:'501.', ok:false, exp:'501 vem DEPOIS. Antes de 500 vem o 499.'},
+        {t:'490.', ok:false, exp:'O antecessor é só 1 a menos: 499.'}
+      ]},
+      {s:114, q:'Qual destes números é o MAIOR?', ops:[
+        {t:'415.', ok:true,  exp:'Muito bem! 415 tem 4 centenas e é o maior.'},
+        {t:'407.', ok:false, exp:'407 é menor que 415 (compare as dezenas: 1 dezena contra 0).'},
+        {t:'398.', ok:false, exp:'398 tem só 3 centenas, então é o menor dos três.'}
+      ]},
+      {s:115, q:'Complete de 100 em 100: 100, 200, 300, ___', ops:[
+        {t:'400.', ok:true,  exp:'Isso! De 100 em 100: 300 + 100 = 400.'},
+        {t:'350.', ok:false, exp:'De 100 em 100 a gente pula uma centena inteira: 400.'},
+        {t:'310.', ok:false, exp:'Isso seria de 10 em 10. De 100 em 100 vem 400.'}
+      ]}
+    ]
+  }
+},
+{
+  id:3, emoji:'🏷️', figurinha:'🏷️', figNome:'Selo das Etiquetas',
+  titulo:'Corredor 3 — Etiquetas por Extenso', pag:'Escrita dos números',
+  pilulas:[
+    {e:'🏷️', t:'Cada preço do mercadinho tem uma <b>etiqueta</b>. Vamos escrever os números com <b>letras</b>!'},
+    {e:'✍️', t:'234 se escreve <b>duzentos e trinta e quatro</b>.'},
+    {e:'💡', t:'Primeiro a <b>centena</b> (200 = duzentos), depois a <b>dezena</b> (30 = trinta), depois a <b>unidade</b> (4 = quatro), com "e" no meio.'},
+    {e:'🅰️', t:'100 = <b>cem</b> (sozinho), mas 101 = <b>cento e um</b>. E: 200 duzentos, 300 trezentos, 400 quatrocentos, 500 quinhentos.'},
+    {e:'🔟', t:'Cuidado com estes: 11 onze, 12 doze, 13 treze, 14 quatorze, 15 quinze.'}
+  ],
+  jogo:{
+    tipo:'escolha',
+    enunciado:'Ligue o número às letras certas:',
+    perguntas:[
+      {s:121, q:'Como se escreve 156?', ops:[
+        {t:'cento e cinquenta e seis.', ok:true,  exp:'Isso! 100 = cento, 50 = cinquenta, 6 = seis.'},
+        {t:'cem e cinquenta e seis.', ok:false, exp:'Quando tem mais coisa depois, o 100 vira "cento", não "cem".'},
+        {t:'cento e quinze e seis.', ok:false, exp:'Cuidado: 50 é "cinquenta", não "quinze". O certo é cento e cinquenta e seis.'}
+      ]},
+      {s:122, q:'"Trezentos e vinte e cinco" é qual número?', ops:[
+        {t:'325.', ok:true,  exp:'Boa! Trezentos = 300, vinte = 20, cinco = 5 → 325.'},
+        {t:'235.', ok:false, exp:'235 seria "duzentos e trinta e cinco". Trezentos é 300 → 325.'},
+        {t:'305.', ok:false, exp:'305 seria "trezentos e cinco". Faltou o vinte: 325.'}
+      ]},
+      {s:123, q:'Como se escreve 240?', ops:[
+        {t:'duzentos e quarenta.', ok:true,  exp:'Certinho! 200 = duzentos, 40 = quarenta.'},
+        {t:'duzentos e quatorze.', ok:false, exp:'Quatorze é 14. 40 é "quarenta": duzentos e quarenta.'},
+        {t:'duzentos e quatro.', ok:false, exp:'"Duzentos e quatro" é 204. O 240 é duzentos e quarenta.'}
+      ]},
+      {s:124, q:'"Quatrocentos e oito" é qual número?', ops:[
+        {t:'408.', ok:true,  exp:'Muito bem! Quatrocentos = 400 e oito = 8 → 408.'},
+        {t:'480.', ok:false, exp:'480 seria "quatrocentos e oitenta". Só "oito" é 408.'},
+        {t:'418.', ok:false, exp:'418 seria "quatrocentos e dezoito". Só "oito" é 408.'}
+      ]},
+      {s:125, q:'Como se escreve o número 100?', ops:[
+        {t:'cem.', ok:true,  exp:'Isso! 100 sozinho é "cem".'},
+        {t:'cento.', ok:false, exp:'"Cento" só quando vem mais coisa depois (cento e um). Sozinho é "cem".'},
+        {t:'um cem.', ok:false, exp:'Não existe "um cem". O 100 é só "cem".'}
+      ]}
+    ]
+  }
+},
+{
+  id:4, emoji:'📦', figurinha:'📦', figNome:'Selo das Caixas',
+  titulo:'Corredor 4 — Caixas Organizadoras', pag:'Decomposição de números',
+  pilulas:[
+    {e:'📦', t:'Todo número pode ser separado em <b>caixas</b>: centenas, dezenas e unidades.'},
+    {e:'💯', t:'No <b>356</b>: o 3 vale <b>300</b> (3 centenas), o 5 vale <b>50</b> (5 dezenas), o 6 vale <b>6</b> (6 unidades).'},
+    {e:'➕', t:'Juntando as caixas: <b>300 + 50 + 6 = 356</b>.'},
+    {e:'🔍', t:'O <b>lugar</b> do algarismo diz o valor dele! No 469, o 4 vale <b>400</b>, não vale 4.'},
+    {e:'🧮', t:'Outros exemplos do caderno: 478 = 400 + 70 + 8; &nbsp; 469 = 400 + 60 + 9; &nbsp; 492 = 400 + 90 + 2.'}
+  ],
+  jogo:{
+    tipo:'grupos',
+    enunciado:'Em qual CAIXA mora cada algarismo? Centena, dezena ou unidade?',
+    grupos:['Centena','Dezena','Unidade'],
+    itens:[
+      {nome:'O 3 no número 356', emoji:'3️⃣', certo:'Centena', exp:'No 356 o 3 está na frente: vale 300, é a centena.'},
+      {nome:'O 5 no número 356', emoji:'5️⃣', certo:'Dezena',  exp:'No 356 o 5 está no meio: vale 50, é a dezena.'},
+      {nome:'O 6 no número 356', emoji:'6️⃣', certo:'Unidade', exp:'No 356 o 6 está no fim: vale 6, é a unidade.'},
+      {nome:'O 4 no número 478', emoji:'4️⃣', certo:'Centena', exp:'No 478 o 4 vale 400: é a centena.'},
+      {nome:'O 7 no número 478', emoji:'7️⃣', certo:'Dezena',  exp:'No 478 o 7 está no meio: vale 70, é a dezena.'},
+      {nome:'O 9 no número 469', emoji:'9️⃣', certo:'Unidade', exp:'No 469 o 9 está no fim: vale 9, é a unidade.'}
+    ]
+  }
+},
+{
+  id:5, emoji:'➕', figurinha:'🧮', figNome:'Selo do Vai-Um',
+  titulo:'Corredor 5 — Somando com o Vai-Um', pag:'Adição com reagrupamento',
+  pilulas:[
+    {e:'➕', t:'Quando a gente soma e <b>passa de 9</b> numa casa, um grupo "vai" para a casa do lado. É o famoso <b>"vai um"</b>!'},
+    {e:'🔟', t:'Exemplo: 8 + 5 = <b>13</b>. Escrevo o 3 e <b>"vai 1"</b> para a dezena.'},
+    {e:'🧮', t:'Some sempre começando pela <b>unidade</b>, depois a dezena, depois a centena.'},
+    {e:'💰', t:'A Sofia comprou um carrinho de R$128 e um ursinho de R$115. Somando: 128 + 115 = <b>243</b>.'},
+    {e:'✅', t:'A feira do Seu João: R$37 de frutas + R$18 de legumes = <b>55</b> reais.'}
+  ],
+  jogo:{
+    tipo:'escolha',
+    enunciado:'Hora de somar com atenção ao "vai um":',
+    perguntas:[
+      {s:131, q:'8 + 5 = ?', ops:[
+        {t:'13.', ok:true,  exp:'Isso! Escrevo o 3 e vai 1 para a dezena.'},
+        {t:'12.', ok:false, exp:'Conte de novo: 8 + 5 = 13.'},
+        {t:'14.', ok:false, exp:'Quase: 8 + 5 = 13.'}
+      ]},
+      {s:132, q:'128 + 115 = ? (a compra da Sofia)', ops:[
+        {t:'243.', ok:true,  exp:'Muito bem! 8+5=13 (vai 1), 2+1+1=4, 1+1=2 → 243.'},
+        {t:'233.', ok:false, exp:'Faltou o "vai um" da unidade. O certo é 243.'},
+        {t:'253.', ok:false, exp:'Refaça com calma: 128 + 115 = 243.'}
+      ]},
+      {s:133, q:'37 + 18 = ? (a feira do Seu João)', ops:[
+        {t:'55.', ok:true,  exp:'Boa! 7+8=15 (vai 1), 3+1+1=5 → 55.'},
+        {t:'45.', ok:false, exp:'Não esqueça do "vai um": 37 + 18 = 55.'},
+        {t:'65.', ok:false, exp:'Passou. O certo é 37 + 18 = 55.'}
+      ]},
+      {s:134, q:'26 + 25 = ?', ops:[
+        {t:'51.', ok:true,  exp:'Certinho! 6+5=11 (vai 1), 2+2+1=5 → 51.'},
+        {t:'41.', ok:false, exp:'Refaça: 26 + 25 = 51.'},
+        {t:'52.', ok:false, exp:'Quase. 6 + 5 = 11, então dá 51.'}
+      ]},
+      {s:135, q:'19 + 14 = ?', ops:[
+        {t:'33.', ok:true,  exp:'Isso! 9+4=13 (vai 1), 1+1+1=3 → 33.'},
+        {t:'23.', ok:false, exp:'Faltou o "vai um": 19 + 14 = 33.'},
+        {t:'34.', ok:false, exp:'Quase. 9 + 4 = 13, então dá 33.'}
+      ]}
+    ]
+  }
+},
+{
+  id:6, emoji:'💰', figurinha:'🪙', figNome:'Moeda de Ouro',
+  titulo:'Corredor 6 — Dinheiro e Troco', pag:'O real, cédulas, moedas e troco',
+  pilulas:[
+    {e:'💵', t:'Nossa moeda é o <b>real</b>. As <b>cédulas</b> são de 2, 5, 10, 20, 50, 100 e 200 reais.'},
+    {e:'🪙', t:'As <b>moedas</b> são de 5, 10, 25 e 50 centavos e de 1 real.'},
+    {e:'🔟', t:'Para juntar 10 reais só com cédulas de 2 reais, preciso de <b>5</b> cédulas (2+2+2+2+2 = 10).'},
+    {e:'🧾', t:'Para saber quanto gastei, eu <b>SOMO</b> os preços. Para saber o <b>troco</b>, eu <b>SUBTRAIO</b> do dinheiro que dei.'},
+    {e:'💸', t:'Paguei um item de R$30 com uma cédula de R$50. O troco é 50 − 30 = <b>20</b> reais.'}
+  ],
+  jogo:{
+    tipo:'escolha',
+    enunciado:'Caixa do mercadinho aberta! Vamos contar o dinheiro:',
+    perguntas:[
+      {s:141, q:'Quantas cédulas de 2 reais para completar 10 reais?', ops:[
+        {t:'5 cédulas.',  ok:true,  exp:'Isso! 2+2+2+2+2 = 10.'},
+        {t:'2 cédulas.',  ok:false, exp:'2 cédulas dão só 4 reais. Preciso de 5 para chegar a 10.'},
+        {t:'10 cédulas.', ok:false, exp:'10 cédulas de 2 dariam 20 reais. Para 10 reais são 5.'}
+      ]},
+      {s:142, q:'Quantas cédulas de 2 reais para completar 20 reais?', ops:[
+        {t:'10 cédulas.', ok:true,  exp:'Boa! 10 cédulas de 2 = 20 reais.'},
+        {t:'5 cédulas.',  ok:false, exp:'5 cédulas de 2 dão 10 reais. Para 20 preciso de 10.'},
+        {t:'20 cédulas.', ok:false, exp:'20 cédulas de 2 dariam 40 reais. Para 20 são 10.'}
+      ]},
+      {s:143, q:'A bicicleta custa R$200 e a boneca R$30. Quanto custam JUNTAS?', ops:[
+        {t:'230 reais.', ok:true,  exp:'Certinho! "Juntas" é somar: 200 + 30 = 230.'},
+        {t:'170 reais.', ok:false, exp:'170 seria subtrair. "Juntas" é somar: 200 + 30 = 230.'},
+        {t:'220 reais.', ok:false, exp:'Refaça a soma: 200 + 30 = 230.'}
+      ]},
+      {s:144, q:'Comprei a boneca de R$30 e paguei com uma cédula de R$50. Qual é o TROCO?', ops:[
+        {t:'20 reais.', ok:true,  exp:'Muito bem! Troco é subtrair: 50 − 30 = 20.'},
+        {t:'80 reais.', ok:false, exp:'80 seria somar. Troco é o que sobra: 50 − 30 = 20.'},
+        {t:'30 reais.', ok:false, exp:'30 é o preço da boneca. O troco é 50 − 30 = 20.'}
+      ]},
+      {s:145, q:'A bola custa R$12 e a piscininha R$80. Qual é o TOTAL da compra?', ops:[
+        {t:'92 reais.', ok:true,  exp:'Isso! 80 + 12 = 92.'},
+        {t:'82 reais.', ok:false, exp:'Some direitinho: 80 + 12 = 92.'},
+        {t:'68 reais.', ok:false, exp:'68 seria subtrair. "Total" é somar: 80 + 12 = 92.'}
+      ]},
+      {s:146, q:'Tenho uma cédula de 10 reais e 2 moedas de 1 real. Quanto tenho?', ops:[
+        {t:'12 reais.', ok:true,  exp:'Boa! 10 + 1 + 1 = 12 reais.'},
+        {t:'10 reais.', ok:false, exp:'Faltou contar as 2 moedas de 1 real: 10 + 2 = 12.'},
+        {t:'30 reais.', ok:false, exp:'Cada moeda vale 1 real, não 10. O total é 10 + 1 + 1 = 12.'}
+      ]}
+    ]
+  }
+}
+];
+
+var DESAFIO = [
+  {s:201, q:'Quadro de frutas: 🍎 Maçã=8, 🍌 Banana=5, 🍇 Uva=6, 🍐 Pera=3. Qual vendeu MENOS?', ops:[
+    {t:'Pera (3).',  ok:true,  exp:'3 é o menor número do quadro.'},
+    {t:'Banana (5).', ok:false, exp:'Banana são 5. A menor é a pera, 3.'},
+    {t:'Uva (6).',   ok:false, exp:'Uva são 6. A menor é a pera, 3.'}
+  ]},
+  {s:202, q:'No mesmo quadro (8, 5, 6 e 3), quantas frutas no TOTAL?', ops:[
+    {t:'22.', ok:true,  exp:'8 + 5 + 6 + 3 = 22.'},
+    {t:'21.', ok:false, exp:'Refaça: 8+5=13, +6=19, +3=22.'},
+    {t:'20.', ok:false, exp:'O total é 8 + 5 + 6 + 3 = 22.'}
+  ]},
+  {s:203, q:'Qual número vem DEPOIS do 199?', ops:[
+    {t:'200.', ok:true,  exp:'O sucessor de 199 é 200.'},
+    {t:'198.', ok:false, exp:'198 vem antes. Depois vem 200.'},
+    {t:'190.', ok:false, exp:'Depois do 199 vem 1 a mais: 200.'}
+  ]},
+  {s:204, q:'Complete de 10 em 10: 340, 350, 360, ___', ops:[
+    {t:'370.', ok:true,  exp:'De 10 em 10: 360 + 10 = 370.'},
+    {t:'361.', ok:false, exp:'De 10 em 10 pulamos uma dezena: 370.'},
+    {t:'400.', ok:false, exp:'Ainda não. Vem 370.'}
+  ]},
+  {s:205, q:'Como se escreve 156?', ops:[
+    {t:'cento e cinquenta e seis.', ok:true,  exp:'100=cento, 50=cinquenta, 6=seis.'},
+    {t:'cento e quinze e seis.', ok:false, exp:'50 é "cinquenta", não "quinze".'},
+    {t:'cem e cinquenta e seis.', ok:false, exp:'Com mais coisa depois, é "cento".'}
+  ]},
+  {s:206, q:'"Quatrocentos e oito" é qual número?', ops:[
+    {t:'408.', ok:true,  exp:'Quatrocentos=400 e oito=8 → 408.'},
+    {t:'480.', ok:false, exp:'480 é "quatrocentos e oitenta".'},
+    {t:'418.', ok:false, exp:'418 é "quatrocentos e dezoito".'}
+  ]},
+  {s:207, q:'O número 356 decomposto é:', ops:[
+    {t:'300 + 50 + 6.', ok:true,  exp:'3 centenas, 5 dezenas e 6 unidades.'},
+    {t:'30 + 50 + 6.',  ok:false, exp:'O 3 vale 300, não 30.'},
+    {t:'300 + 500 + 6.', ok:false, exp:'O 5 vale 50, não 500.'}
+  ]},
+  {s:208, q:'128 + 115 = ? (a compra da Sofia)', ops:[
+    {t:'243.', ok:true,  exp:'8+5=13 (vai 1), 2+1+1=4, 1+1=2 → 243.'},
+    {t:'233.', ok:false, exp:'Faltou o "vai um": 243.'},
+    {t:'253.', ok:false, exp:'Refaça: 128 + 115 = 243.'}
+  ]},
+  {s:209, q:'Quantas cédulas de 2 reais para completar 10 reais?', ops:[
+    {t:'5.',  ok:true,  exp:'2+2+2+2+2 = 10.'},
+    {t:'2.',  ok:false, exp:'2 cédulas dão só 4 reais. São 5.'},
+    {t:'10.', ok:false, exp:'10 cédulas dariam 20 reais. São 5.'}
+  ]},
+  {s:210, q:'Paguei um item de R$30 com uma cédula de R$50. Qual é o troco?', ops:[
+    {t:'20 reais.', ok:true,  exp:'Troco é subtrair: 50 − 30 = 20.'},
+    {t:'80 reais.', ok:false, exp:'80 seria somar. Troco é 50 − 30 = 20.'},
+    {t:'30 reais.', ok:false, exp:'30 é o preço. O troco é 50 − 30 = 20.'}
+  ]}
+];
+
+/* =======================================================================
+   4. NAVEGAÇÃO
+   ======================================================================= */
+var telaAtual = 'capa';
+function ir(tela){
+  var todas = ['capa','trilha','fase','cartaz','desafio','pais'];
+  for(var i=0;i<todas.length;i++){
+    document.getElementById('tela-' + todas[i]).classList.add('hide');
+    var b = document.getElementById('nv-' + todas[i]);
+    if(b) b.classList.remove('on');
+  }
+  document.getElementById('tela-' + tela).classList.remove('hide');
+  var bt = document.getElementById('nv-' + tela);
+  if(bt) bt.classList.add('on');
+  telaAtual = tela;
+  window.scrollTo(0,0);
+  if(tela === 'trilha') pintarTrilha();
+  if(tela === 'pais'){ pintarSalvoEm(); pintarGabarito(); document.getElementById('yy-mostra').textContent = estado.yy; }
+}
+
+/* =======================================================================
+   5. COFRINHO E TRILHA
+   ======================================================================= */
+function pintarAlbum(){
+  var h = '';
+  for(var i=0;i<FASES.length;i++){
+    var f = FASES[i];
+    var ok = estado.fases[f.id] && estado.fases[f.id].feita;
+    h += '<div class="fig ' + (ok ? 'on' : '') + '" title="' + f.figNome + '">' +
+         (ok ? f.figurinha : '❔') + '</div>';
+  }
+  document.getElementById('album').innerHTML = h;
+}
+function todasFeitas(){
+  for(var i=0;i<FASES.length;i++){
+    if(!(estado.fases[FASES[i].id] && estado.fases[FASES[i].id].feita)) return false;
+  }
+  return true;
+}
+function pintarTrilha(){
+  var h = '';
+  for(var i=0;i<FASES.length;i++){
+    var f = FASES[i];
+    var st = estado.fases[f.id];
+    var ok = st && st.feita;
+    h += '<button class="parada ' + (ok?'feita':'') + '" onclick="abrirFase(' + f.id + ')">' +
+           '<span class="num">' + f.emoji + '</span>' +
+           '<span><b>' + f.titulo + '</b><span class="small">' + f.pag +
+             (ok ? ' • selo ' + f.figurinha + ' conquistado' : '') + '</span></span>' +
+           '<span class="st">' + (ok ? '⭐' : '▶️') + '</span>' +
+         '</button>';
+  }
+  document.getElementById('paradas').innerHTML = h;
+
+  var pronto = todasFeitas();
+  var btn = document.getElementById('btn-final');
+  var txt = document.getElementById('txt-final');
+  btn.disabled = !pronto;
+  if(estado.desafio){
+    txt.innerHTML = 'Você já fez o Desafio Final e acertou <b>' + estado.desafio.acertos + ' de 10</b>.<br>Seu código: <b>' + codigoAtual() + '</b>';
+    btn.textContent = 'Ver de novo / refazer';
+  } else if(pronto){
+    txt.textContent = 'Todos os selos no cofrinho! O Desafio Final está liberado. 🎉';
+    btn.textContent = 'Entrar no Desafio Final';
+  } else {
+    var faltam = 0;
+    for(var j=0;j<FASES.length;j++){ if(!(estado.fases[FASES[j].id] && estado.fases[FASES[j].id].feita)) faltam++; }
+    txt.textContent = 'Ainda faltam ' + faltam + ' selo(s). Complete os corredores para abrir o desafio.';
+    btn.textContent = '🔒 Fechado por enquanto';
+  }
+  pintarAlbum();
+}
+
+/* =======================================================================
+   6. FASES: pílulas e depois o jogo
+   ======================================================================= */
+var faseAtual = null, pilulaIdx = 0, respostasJogo = {};
+
+function acharFase(id){
+  for(var i=0;i<FASES.length;i++){ if(FASES[i].id === id) return FASES[i]; }
+  return null;
+}
+function abrirFase(id){
+  faseAtual = acharFase(id);
+  pilulaIdx = 0;
+  respostasJogo = {};
+  document.getElementById('fase-tit').textContent = faseAtual.emoji + ' ' + faseAtual.titulo;
+  document.getElementById('fase-sub').textContent = faseAtual.pag;
+  ir('fase');
+  pintarPilula();
+}
+function pintarPilula(){
+  var f = faseAtual, p = f.pilulas[pilulaIdx];
+  var pontos = '';
+  for(var i=0;i<f.pilulas.length;i++){
+    pontos += '<span class="ponto ' + (i <= pilulaIdx ? 'on' : '') + '"></span>';
+  }
+  var ultima = pilulaIdx === f.pilulas.length - 1;
+  document.getElementById('fase-conteudo').innerHTML =
+    '<div class="pilula"><div class="emo">' + p.e + '</div><p>' + p.t + '</p></div>' +
+    '<div class="pontos">' + pontos + '</div>' +
+    (pilulaIdx > 0 ? '<button class="btn fantasma" onclick="voltarPilula()">← Voltar</button>' : '') +
+    '<button class="btn" onclick="' + (ultima ? 'comecarJogo()' : 'proxPilula()') + '">' +
+      (ultima ? '🎯 Agora vamos jogar!' : 'Continuar →') + '</button>';
+}
+function proxPilula(){ pilulaIdx++; pintarPilula(); }
+function voltarPilula(){ pilulaIdx--; pintarPilula(); }
+
+function comecarJogo(){
+  var j = faseAtual.jogo;
+  if(j.tipo === 'escolha') pintarEscolha();
+  else pintarGrupos();
+}
+
+/* --- jogo tipo ESCOLHA --- */
+function pintarEscolha(){
+  var j = faseAtual.jogo, h = '<h3>' + j.enunciado + '</h3>';
+  if(j.dados) h += '<div class="dados">' + j.dados + '</div>';
+  for(var i=0;i<j.perguntas.length;i++){
+    var pg = j.perguntas[i];
+    var ops = embaralhar(pg.ops, pg.s);
+    h += '<div class="card" style="box-shadow:none;background:#fff;padding:12px;margin-bottom:10px">' +
+         '<b>' + (i+1) + '. ' + pg.q + '</b>';
+    for(var k=0;k<ops.length;k++){
+      var idx = pg.ops.indexOf(ops[k]);
+      h += '<button class="op" id="op-' + pg.s + '-' + idx + '" onclick="responder(' + pg.s + ',' + idx + ')">' +
+           String.fromCharCode(65+k) + ') ' + ops[k].t + '</button>';
+    }
+    h += '<div id="fb-' + pg.s + '"></div></div>';
+  }
+  h += '<div id="fim-jogo"></div>';
+  document.getElementById('fase-conteudo').innerHTML = h;
+}
+function responder(s, idx){
+  if(respostasJogo[s] !== undefined) return;
+  var j = faseAtual.jogo, pg = null;
+  for(var i=0;i<j.perguntas.length;i++){ if(j.perguntas[i].s === s) pg = j.perguntas[i]; }
+  respostasJogo[s] = idx;
+  var esc = pg.ops[idx];
+  for(var k=0;k<pg.ops.length;k++){
+    var b = document.getElementById('op-' + s + '-' + k);
+    b.disabled = true;
+    if(pg.ops[k].ok) b.classList.add('certa');
+    else if(k === idx) b.classList.add('errada');
+  }
+  var certa = null;
+  for(var m=0;m<pg.ops.length;m++){ if(pg.ops[m].ok) certa = pg.ops[m]; }
+  document.getElementById('fb-' + s).innerHTML = esc.ok
+    ? '<div class="fb ok"><b>Boa! 🎉</b>' + esc.exp + '</div>'
+    : '<div class="fb no"><b>Quase! Vamos aprender juntos 💚</b>' + esc.exp +
+      '<br><br>A resposta certa é: <b>' + certa.t + '</b> — ' + certa.exp + '</div>';
+  checarFimEscolha();
+}
+function checarFimEscolha(){
+  var j = faseAtual.jogo, total = j.perguntas.length, feitas = 0, acertos = 0;
+  for(var i=0;i<total;i++){
+    var pg = j.perguntas[i];
+    if(respostasJogo[pg.s] !== undefined){
+      feitas++;
+      if(pg.ops[respostasJogo[pg.s]].ok) acertos++;
+    }
+  }
+  if(feitas === total) concluirFase(acertos, total);
+}
+
+/* --- jogo tipo GRUPOS --- */
+function pintarGrupos(){
+  var j = faseAtual.jogo;
+  var h = '<h3>' + j.enunciado + '</h3>';
+  var itens = embaralhar(j.itens, faseAtual.id * 13 + 5);
+  for(var i=0;i<itens.length;i++){
+    var it = itens[i];
+    var idx = j.itens.indexOf(it);
+    h += '<div class="item"><div class="nome">' + it.emoji + ' ' + it.nome + '</div><div class="chips">';
+    var gr = embaralhar(j.grupos, faseAtual.id * 31 + idx * 7 + 3);
+    for(var k=0;k<gr.length;k++){
+      h += '<button class="chip" id="ch-' + idx + '-' + k + '" onclick="marcarGrupo(' + idx + ',' + k + ',\'' + gr[k].replace(/'/g,"\\'") + '\')">' + gr[k] + '</button>';
+    }
+    h += '</div><div id="gfb-' + idx + '"></div></div>';
+  }
+  h += '<div id="fim-jogo"></div>';
+  document.getElementById('fase-conteudo').innerHTML = h;
+}
+function marcarGrupo(idx, k, grupo){
+  if(respostasJogo['g' + idx] !== undefined) return;
+  var j = faseAtual.jogo, it = j.itens[idx];
+  respostasJogo['g' + idx] = grupo;
+  var acertou = (grupo === it.certo);
+  for(var n=0;n<j.grupos.length;n++){
+    var b = document.getElementById('ch-' + idx + '-' + n);
+    if(!b) continue;
+    b.disabled = true;
+    if(b.textContent === it.certo) b.classList.add('certa');
+    else if(n === k) b.classList.add('errada');
+  }
+  document.getElementById('gfb-' + idx).innerHTML = acertou
+    ? '<div class="fb ok"><b>Boa! 🎉</b>' + it.exp + '</div>'
+    : '<div class="fb no"><b>Quase! Vamos aprender juntos 💚</b>O certo é <b>' + it.certo + '</b>. ' + it.exp + '</div>';
+  checarFimGrupos();
+}
+function checarFimGrupos(){
+  var j = faseAtual.jogo, total = j.itens.length, feitas = 0, acertos = 0;
+  for(var i=0;i<total;i++){
+    var r = respostasJogo['g' + i];
+    if(r !== undefined){ feitas++; if(r === j.itens[i].certo) acertos++; }
+  }
+  if(feitas === total) concluirFase(acertos, total);
+}
+
+/* --- fim de fase --- */
+function concluirFase(acertos, total){
+  var f = faseAtual;
+  estado.fases[f.id] = {acertos:acertos, total:total, feita:true};
+  salvar();
+  pintarAlbum();
+  var pct = Math.round(acertos / total * 100);
+  var msg = pct === 100 ? 'Compra perfeita! 🌟' : (pct >= 60 ? 'Muito bem! 👏' : 'Bom trabalho — vale reler as dicas deste corredor. 💚');
+  document.getElementById('fim-jogo').innerHTML =
+    '<div class="card center" style="background:var(--verde-clara)">' +
+      '<div style="font-size:3.2rem">' + f.figurinha + '</div>' +
+      '<h3>' + f.figNome + ' conquistado!</h3>' +
+      '<p>Você acertou <b>' + acertos + ' de ' + total + '</b>. ' + msg + '</p>' +
+      '<button class="btn" onclick="ir(\'trilha\')">🛒 Voltar ao mercadinho</button>' +
+      '<button class="btn fantasma" onclick="abrirFase(' + f.id + ')">🔁 Fazer este corredor de novo</button>' +
+    '</div>';
+  confete();
+  document.getElementById('fim-jogo').scrollIntoView({behavior:'smooth', block:'center'});
+}
+
+/* =======================================================================
+   7. DESAFIO FINAL
+   ======================================================================= */
+var respostasFinal = {};
+function abrirDesafio(){
+  if(!todasFeitas()){
+    modal('🔒 Ainda não!', '<p>O Grande Desafio do Mercadinho abre quando os <b>6 selos</b> estiverem no cofrinho. Falta pouco!</p>',
+          '<button class="btn" onclick="fecharModal();ir(\'trilha\')">Ir para o mercadinho</button>');
+    return;
+  }
+  respostasFinal = {};
+  ir('desafio');
+  pintarDesafio();
+}
+function pintarDesafio(){
+  var h = '';
+  for(var i=0;i<DESAFIO.length;i++){
+    var pg = DESAFIO[i];
+    var ops = embaralhar(pg.ops, pg.s);
+    h += '<div class="card" style="box-shadow:none;background:#fff;padding:12px;margin-bottom:10px">' +
+         '<b>' + (i+1) + '. ' + pg.q + '</b>';
+    for(var k=0;k<ops.length;k++){
+      var idx = pg.ops.indexOf(ops[k]);
+      h += '<button class="op" id="fop-' + pg.s + '-' + idx + '" onclick="responderFinal(' + pg.s + ',' + idx + ')">' +
+           String.fromCharCode(65+k) + ') ' + ops[k].t + '</button>';
+    }
+    h += '<div id="ffb-' + pg.s + '"></div></div>';
+  }
+  h += '<div id="fim-final"></div>';
+  document.getElementById('desafio-conteudo').innerHTML = h;
+  document.getElementById('barra-final').style.width = '0%';
+}
+function responderFinal(s, idx){
+  if(respostasFinal[s] !== undefined) return;
+  var pg = null;
+  for(var i=0;i<DESAFIO.length;i++){ if(DESAFIO[i].s === s) pg = DESAFIO[i]; }
+  respostasFinal[s] = idx;
+  var esc = pg.ops[idx], certa = null;
+  for(var m=0;m<pg.ops.length;m++){ if(pg.ops[m].ok) certa = pg.ops[m]; }
+  for(var k=0;k<pg.ops.length;k++){
+    var b = document.getElementById('fop-' + s + '-' + k);
+    b.disabled = true;
+    if(pg.ops[k].ok) b.classList.add('certa');
+    else if(k === idx) b.classList.add('errada');
+  }
+  document.getElementById('ffb-' + s).innerHTML = esc.ok
+    ? '<div class="fb ok"><b>Boa! 🎉</b>' + esc.exp + '</div>'
+    : '<div class="fb no"><b>Quase! 💚</b>' + esc.exp + '<br><br>A certa é: <b>' + certa.t + '</b> — ' + certa.exp + '</div>';
+
+  var feitas = 0, acertos = 0;
+  for(var n=0;n<DESAFIO.length;n++){
+    var q = DESAFIO[n];
+    if(respostasFinal[q.s] !== undefined){ feitas++; if(q.ops[respostasFinal[q.s]].ok) acertos++; }
+  }
+  document.getElementById('barra-final').style.width = Math.round(feitas/DESAFIO.length*100) + '%';
+  if(feitas === DESAFIO.length) fecharDesafio(acertos);
+}
+function codigoAtual(){
+  var n = estado.desafio ? estado.desafio.acertos : 0;
+  return 'SIM-' + (n < 10 ? '0' + n : '' + n) + '-' + estado.yy;
+}
+function fecharDesafio(acertos){
+  estado.desafio = {acertos:acertos};
+  salvar();
+  var msg = acertos >= 9 ? 'Caixa nota mil! 🌟' :
+            acertos >= 7 ? 'Muito bem! Você está pronto. 👏' :
+            acertos >= 5 ? 'Bom! Dê mais uma lida no Cartaz do Mercadinho. 📜' :
+                           'Tudo bem — releia o Cartaz do Mercadinho com um adulto e volte aqui. 💚';
+  document.getElementById('fim-final').innerHTML =
+    '<div class="card center" style="background:var(--verde-clara)">' +
+      '<div style="font-size:3.4rem">🏅</div>' +
+      '<h3>Desafio concluído!</h3>' +
+      '<p>Você acertou <b>' + acertos + ' de 10</b>. ' + msg + '</p>' +
+      '<p class="small">Mostre este código a um adulto:</p>' +
+      '<div class="codigo">' + codigoAtual() + '</div>' +
+      '<button class="btn" onclick="abrirDesafio()">🔁 Fazer de novo</button>' +
+      '<button class="btn fantasma" onclick="ir(\'cartaz\')">📜 Reler o cartaz</button>' +
+    '</div>';
+  confete();
+  document.getElementById('fim-final').scrollIntoView({behavior:'smooth', block:'center'});
+}
+
+/* =======================================================================
+   8. ÁREA DOS PAIS
+   ======================================================================= */
+function pintarGabarito(){
+  var h = '<table><tr><th>#</th><th>Resposta certa</th></tr>';
+  for(var i=0;i<DESAFIO.length;i++){
+    var c = '';
+    for(var k=0;k<DESAFIO[i].ops.length;k++){ if(DESAFIO[i].ops[k].ok) c = DESAFIO[i].ops[k].t; }
+    h += '<tr><td>' + (i+1) + '</td><td>' + c + '</td></tr>';
+  }
+  h += '</table>';
+  document.getElementById('gabarito').innerHTML = h;
+}
+function exportar(){
+  var txt = JSON.stringify(estado, null, 2);
+  try{
+    var blob = new Blob([txt], {type:'application/json'});
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'mercadinho-do-dinho-progresso.json';
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  }catch(e){}
+  modal('📥 Backup do progresso',
+        '<p class="small">O arquivo foi baixado. Se não baixou, copie o texto abaixo e guarde num bloco de notas.</p>' +
+        '<textarea readonly>' + txt.replace(/</g,'&lt;') + '</textarea>',
+        '<button class="btn" onclick="fecharModal()">Fechar</button>');
+}
+function abrirImportar(){
+  modal('📤 Importar progresso',
+        '<p class="small">Cole aqui o texto do backup e clique em Importar.</p><textarea id="imp"></textarea>',
+        '<button class="btn" onclick="fazerImportar()">Importar</button>' +
+        '<button class="btn fantasma" onclick="fecharModal()">Cancelar</button>');
+}
+function fazerImportar(){
+  var v = document.getElementById('imp').value;
+  try{
+    var o = JSON.parse(v);
+    if(!o || typeof o !== 'object') throw new Error('formato');
+    estado.fases   = o.fases   || {};
+    estado.desafio = o.desafio || null;
+    if(o.yy) estado.yy = o.yy;
+    salvar();
+    fecharModal();
+    modal('✅ Pronto!', '<p>O progresso foi importado com sucesso.</p>',
+          '<button class="btn" onclick="fecharModal();ir(\'trilha\')">Ver o mercadinho</button>');
+  }catch(e){
+    modal('😕 Não deu certo', '<p>Esse texto não parece um backup válido. Tente copiar de novo, do começo ao fim.</p>',
+          '<button class="btn" onclick="abrirImportar()">Tentar de novo</button>' +
+          '<button class="btn fantasma" onclick="fecharModal()">Fechar</button>');
+  }
+}
+function confirmarZerar(){
+  modal('🗑️ Zerar tudo?',
+        '<p>Isso apaga todos os selos, o resultado do Desafio Final e sorteia <b>duas letras novas</b> para o código. Não dá para desfazer.</p>',
+        '<button class="btn azul" onclick="zerar()">Sim, zerar tudo</button>' +
+        '<button class="btn fantasma" onclick="fecharModal()">Não, cancelar</button>');
+}
+function zerar(){
+  Store.del(CHAVE);
+  estado = {fases:{}, desafio:null, yy:sortearLetras(), salvoEm:null};
+  salvar();
+  fecharModal();
+  pintarAlbum();
+  ir('capa');
+}
+
+/* =======================================================================
+   9. MODAL E CONFETE
+   ======================================================================= */
+function modal(titulo, corpo, acoes){
+  document.getElementById('m-tit').innerHTML = titulo;
+  document.getElementById('m-corpo').innerHTML = corpo;
+  document.getElementById('m-acoes').innerHTML = acoes || '<button class="btn" onclick="fecharModal()">Fechar</button>';
+  document.getElementById('mask').classList.add('on');
+}
+function fecharModal(){ document.getElementById('mask').classList.remove('on'); }
+document.getElementById('mask').addEventListener('click', function(ev){
+  if(ev.target === this) fecharModal();
+});
+
+function confete(){
+  var reduz = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduz) return;
+  var c = document.getElementById('confete');
+  var ctx = c.getContext('2d');
+  c.width = window.innerWidth; c.height = window.innerHeight;
+  c.style.display = 'block';
+  var cores = ['#2e9e5b','#e8b423','#2f7bd6','#7ec8a0','#ffd98a'];
+  var ps = [];
+  for(var i=0;i<90;i++){
+    ps.push({x:Math.random()*c.width, y:-20-Math.random()*c.height*0.4,
+             r:5+Math.random()*6, v:2+Math.random()*3,
+             cor:cores[Math.floor(Math.random()*cores.length)], g:Math.random()*6});
+  }
+  var t = 0;
+  function passo(){
+    t++;
+    ctx.clearRect(0,0,c.width,c.height);
+    for(var i=0;i<ps.length;i++){
+      var p = ps[i];
+      p.y += p.v; p.x += Math.sin((t + p.g)/14);
+      ctx.fillStyle = p.cor;
+      ctx.fillRect(p.x, p.y, p.r, p.r*0.6);
+    }
+    if(t < 150) requestAnimationFrame(passo);
+    else { ctx.clearRect(0,0,c.width,c.height); c.style.display = 'none'; }
+  }
+  requestAnimationFrame(passo);
+}
+
+/* =======================================================================
+   10. LIGAR TUDO
+   ======================================================================= */
+carregar();
+pintarAlbum();
+pintarSalvoEm();
+ir('capa');
+</script>
+</body>
+</html>
